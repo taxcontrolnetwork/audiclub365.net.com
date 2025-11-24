@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Catálogo Black Friday</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <style>
+            :root {
+                --bg: #050608;
+                --card-bg: #111319;
+                --accent: #ffcc00;
+                --accent-soft: #ffed99;
+                --text: #f5f5f5;
+                --muted: #9ca3af;
+                --danger: #ff3b3b;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            }
+
+            body {
+                background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+                color: var(--text);
+                min-height: 100vh;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 1.5rem;
+            }
+
+            /* HEADER / HERO */
+
+            header {
+                text-align: center;
+                padding: 2.5rem 1rem 1.5rem;
+                position: relative;
+                overflow: hidden;
+            }
+
+            header::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 60%);
+                opacity: 0.8;
+                pointer-events: none;
+            }
+
+            .hero-label {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.25rem 0.75rem;
+                border-radius: 999px;
+                background: rgba(15,23,42,0.85);
+                border: 1px solid rgba(148,163,184,0.4);
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                margin-bottom: 0.75rem;
+                position: relative;
+                z-index: 1;
+            }
+
+            .hero-label-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 999px;
+                background: var(--danger);
+                box-shadow: 0 0 10px var(--danger);
+            }
+
+            h1 {
+                font-size: clamp(2rem, 5vw, 3rem);
+                margin-bottom: 0.4rem;
+                position: relative;
+                z-index: 1;
+            }
+
+            h1 span {
+                color: var(--accent);
+            }
+
+            .hero-subtitle {
+                color: var(--muted);
+                font-size: 0.95rem;
+                max-width: 600px;
+                margin: 0.25rem auto 1.5rem;
+                position: relative;
+                z-index: 1;
+            }
+
+            .countdown {
+                display: inline-flex;
+                gap: 1rem;
+                padding: 0.75rem 1.25rem;
+                border-radius: 999px;
+                background: rgba(15,23,42,0.9);
+                border: 1px solid rgba(55,65,81,0.9);
+                backdrop-filter: blur(10px);
+                position: relative;
+                z-index: 1;
+                font-size: 0.85rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .countdown span {
+                text-align: center;
+            }
+
+            .countdown strong {
+                display: block;
+                font-size: 1.1rem;
+            }
+
+            /* CONTROLES */
+
+            .toolbar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+            }
+
+            .toolbar-left,
+            .toolbar-right {
+                display: flex;
+                gap: 0.75rem;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .input,
+            .select {
+                background: rgba(15,23,42,0.95);
+                border: 1px solid rgba(75,85,99,0.9);
+                color: var(--text);
+                padding: 0.45rem 0.8rem;
+                border-radius: 999px;
+                font-size: 0.85rem;
+                outline: none;
+                min-width: 140px;
+            }
+
+            .input::placeholder {
+                color: var(--muted);
+            }
+
+            .btn-reset {
+                border-radius: 999px;
+                border: 1px solid rgba(148,163,184,0.7);
+                background: transparent;
+                color: var(--muted);
+                padding: 0.45rem 0.9rem;
+                font-size: 0.8rem;
+                cursor: pointer;
+                transition: all 0.15s ease;
+            }
+
+            .btn-reset:hover {
+                background: rgba(148,163,184,0.1);
+                color: var(--text);
+            }
+
+            /* GRID PRODUCTOS */
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+                gap: 1rem;
+            }
+
+            .product-card {
+                background: linear-gradient(145deg, #020617, #020617 60%, #111827);
+                border-radius: 1.25rem;
+                padding: 0.9rem;
+                border: 1px solid rgba(31,41,55,0.9);
+                position: relative;
+                overflow: hidden;
+                transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .product-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+                border-color: rgba(234,179,8,0.7);
+            }
+
+            .badge-discount {
+                position: absolute;
+                top: 0.8rem;
+                left: 0.8rem;
+                background: radial-gradient(circle at top, var(--accent), var(--accent-soft));
+                color: #111827;
+                padding: 0.2rem 0.7rem;
+                border-radius: 999px;
+                font-size: 0.75rem;
+                font-weight: 700;
+                box-shadow: 0 0 12px rgba(250,204,21,0.7);
+            }
+
+            .badge-category {
+                position: absolute;
+                top: 0.8rem;
+                right: 0.8rem;
+                background: rgba(15,23,42,0.9);
+                color: var(--muted);
+                padding: 0.2rem 0.7rem;
+                border-radius: 999px;
+                font-size: 0.7rem;
+                border: 1px solid rgba(55,65,81,0.9);
+            }
+
+            .product-image {
+                width: 100%;
+                aspect-ratio: 4/3;
+                border-radius: 0.9rem;
+                object-fit: cover;
+                background: radial-gradient(circle at top, #111827, #020617);
+                margin-bottom: 0.75rem;
+            }
+
+            .product-name {
+                font-size: 0.98rem;
+                margin-bottom: 0.2rem;
+            }
+
+            .product-description {
+                font-size: 0.8rem;
+                color: var(--muted);
+                margin-bottom: 0.5rem;
+                min-height: 2.3em;
+            }
+
+            .product-prices {
+                display: flex;
+                align-items: baseline;
+                gap: 0.4rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .price-current {
+                font-weight: 700;
+                font-size: 1rem;
+                color: var(--accent);
+            }
+
+            .price-old {
+                font-size: 0.8rem;
+                color: var(--muted);
+                text-decoration: line-through;
+            }
+
+            .product-footer {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: auto;
+                gap: 0.4rem;
+            }
+
+            .stock-label {
+                font-size: 0.75rem;
+                color: var(--muted);
+            }
+
+            .btn-primary {
+                padding: 0.45rem 0.9rem;
+                border-radius: 999px;
+                border: none;
+                cursor: pointer;
+                font-size: 0.8rem;
+                font-weight: 600;
+                background: linear-gradient(135deg, #facc15, #f97316);
+                color: #111827;
+                box-shadow: 0 0 15px rgba(234,179,8,0.7);
+                white-space: nowrap;
+            }
+
+            .btn-primary:hover {
+                filter: brightness(1.05);
+            }
+
+            .empty-message {
+                text-align: center;
+                padding: 2rem 1rem;
+                color: var(--muted);
+                font-size: 0.9rem;
+            }
+
+            footer {
+                text-align: center;
+                font-size: 0.75rem;
+                color: var(--muted);
+                margin-top: 2rem;
+                padding-bottom: 1rem;
+            }
+
+            @media (max-width: 640px) {
+                header {
+                    padding-top: 2rem;
+                }
+
+                .toolbar {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                .toolbar-left,
+                .toolbar-right {
+                    width: 100%;
+                    justify-content: flex-start;
+                }
+
+                .input,
+                .select,
+                .btn-reset {
+                    width: 100%;
+                }
+
+                .countdown {
+                    width: 100%;
+                    justify-content: space-around;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- HERO -->
+            <header>
+                <div class="hero-label">
+                    <div class="hero-label-dot"></div>
+                    Black Friday • Ofertas limitadas
+                </div>
+                <h1>
+                    Catálogo <span>Black Friday</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Descuentos reales en nuestros productos y servicios por tiempo limitado.
+                    Explora el catálogo, compara y envía tu pedido por WhatsApp o correo.
+                </p>
+
+                <!-- Cuenta regresiva (pon tu fecha límite) -->
+                <div class="countdown" id="countdown">
+                    <span><strong id="days">00</strong>días</span>
+                    <span><strong id="hours">00</strong>horas</span>
+                    <span><strong id="minutes">00</strong>min</span>
+                    <span><strong id="seconds">00</strong>seg</span>
+                </div>
+            </header>
+
+            <!-- CONTROLES -->
+            <section class="toolbar">
+                <div class="toolbar-left">
+                    <input
+                        id="search"
+                        type="text"
+                        class="input"
+                        placeholder="Buscar producto..."
+                    />
+
+                    <select id="filter-category" class="select">
+                        <option value="todos">Todas las categorías</option>
+                        <option value="cursos">Cursos</option>
+                        <option value="servicios">Servicios</option>
+                        <option value="hardware">Hardware</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+
+                <div class="toolbar-right">
+                    <select id="sort" class="select">
+                        <option value="default">Ordenar por</option>
+                        <option value="price-asc">Precio más bajo</option>
+                        <option value="price-desc">Precio más alto</option>
+                        <option value="discount-desc">Mayor descuento</option>
+                    </select>
+
+                    <button class="btn-reset" id="btn-reset">
+                        Limpiar filtros
+                    </button>
+                </div>
+            </section>
+
+            <!-- GRID DE PRODUCTOS -->
+            <main id="products-grid" class="grid">
+                <!-- PRODUCTO 1 -->
+                <article
+                    class="product-card"
+                    data-name="Curso Marketing Para Contadores"
+                    data-category="cursos"
+                    data-price="249"
+                    data-discount="50"
+                >
+                    <div class="badge-discount">-50%</div>
+                    <div class="badge-category">Curso</div>
+                    <img
+                        class="product-image"
+                        src="img/producto1.jfif"
+                        alt="Curso Marketing Para Contadores"
+                    />
+                    <h2 class="product-name">Curso Marketing Para Contadores</h2>
+                    <p class="product-description">
+                        Estrategias modernas para impulsar servicios contables.
+                    </p>
+                    <div class="product-prices">
+                        <span class="price-current"></span>
+                        <span class="price-old"></span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="stock-label">Modalidad: Online en vivo</span>
+                        <button class="btn-primary">
+                            Quiero esta oferta
+                        </button>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO 2 -->
+                <article
+                    class="product-card"
+                    data-name="Curso de Contabilidad Basica Con IA"
+                    data-category="Cursos"
+                    data-price="199"
+                    data-discount="50"
+                >
+                    <div class="badge-discount">-50%</div>
+                    <div class="badge-category">Curso</div>
+                    <img
+                        class="product-image"
+                        src="img/producto2.jfif"
+                        alt="Curso de Contabilidad Basica Con IA"
+                    />
+                    <h2 class="product-name">Curso de Contabilidad Basica Con IA</h2>
+                    <p class="product-description">
+                        Aprende contabilidad desde cero apoyado en herramientas de inteligencia artificial.
+                    </p>
+                    <div class="product-prices">
+                        <span class="price-current"></span>
+                        <span class="price-old"></span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="stock-label">Modalidad: Online en vivo</span>
+                        <button class="btn-primary">
+                            Reservar cupo
+                        </button>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO 3 -->
+                <article
+                    class="product-card"
+                    data-name="Curso Online Contabilidad Intermedia (ACTIVOS) IA"
+                    data-category="Cursos"
+                    data-price="99"
+                    data-discount="50"
+                >
+                    <div class="badge-discount">-50%</div>
+                    <div class="badge-category">Cursos</div>
+                    <img
+                        class="product-image"
+                        src="img/producto3.jfif"
+                        alt="Curso Online Contabilidad Intermedia (ACTIVOS) IA"
+                    />
+                    <h2 class="product-name">Curso Online Contabilidad Intermedia (ACTIVOS) IA</h2>
+                    <p class="product-description">
+                        Domina el tratamiento contable de los activos con apoyo de inteligencia artificial.
+                    </p>
+                    <div class="product-prices">
+                        <span class="price-current"></span>
+                        <span class="price-old"></span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="stock-label">Modalidad: Online en vivo</span>
+                        <button class="btn-primary">
+                            Ver detalles
+                        </button>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO 4 -->
+                <article
+                    class="product-card"
+                    data-name="Pack de Plantillas Excel Financieras"
+                    data-category="otros"
+                    data-price="150"
+                    data-discount="55"
+                >
+                    <div class="badge-discount">-50%</div>
+                    <div class="badge-category">Plantillas</div>
+                    <img
+                        class="product-image"
+                        src="img/producto4.jfif"
+                        alt="Pack de Plantillas Excel Financieras"
+                    />
+                    <h2 class="product-name">Pack de Plantillas Excel Financieras</h2>
+                    <p class="product-description">
+                        Flujo de caja, estados financieros, control de gastos y panel de
+                        indicadores listo para usar.
+                    </p>
+                    <div class="product-prices">
+                        <span class="price-current"></span>
+                        <span class="price-old"></span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="stock-label">Descarga inmediata</span>
+                        <button class="btn-primary">
+                            Solicita Ahora
+                        </button>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO 5 -->
+                <article
+                    class="product-card"
+                    data-name="Desarrollo de Pagina Web"
+                    data-category="Stock limitado"
+                    data-price="1800"
+                    data-discount="50"
+                >
+                    <div class="badge-discount">-50%</div>
+                    <div class="badge-category">Stock Ilimitado</div>
+                    <img
+                        class="product-image"
+                        src="img/producto5.jpg"
+                        alt="Desarrollo de Pagina Web"
+                    />
+                    <h2 class="product-name">Desarrollo de Pagina Web</h2>
+                    <p class="product-description">
+                        Especialmente para empresas pequenas empresas.
+                    </p>
+                    <div class="product-prices">
+                        <span class="price-current"></span>
+                        <span class="price-old"></span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="stock-label">Stock limitado</span>
+                        <button class="btn-primary">
+                            Solicitar propuesta
+                        </button>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO 6 -->
+                <article
+                    class="product-card"
+                    data-name="Envios Masivos Whatsapp CRM"
+                    data-category="servicios"
+                    data-price="460"
+                    data-discount="50"
+                >
+                    <div class="badge-discount">-50%</div>
+                    <div class="badge-category">Servicio</div>
+                    <img
+                        class="product-image"
+                        src="img/producto6.jpg"
+                        alt="Envios Masivos Whatsapp CRM"
+                    />
+                    <h2 class="product-name">Envios Masivos Whatsapp CRM</h2>
+                    <p class="product-description">
+                        Realiza tus envios masivos a tus clientes y posibles prospectos por nuestro CRM.
+                    </p>
+                    <div class="product-prices">
+                        <span class="price-current"></span>
+                        <span class="price-old"></span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="stock-label">Soporte por 7 días</span>
+                        <button class="btn-primary">
+                            Solicitar propuesta
+                        </button>
+                    </div>
+                </article>
+
+                <!-- PRODUCTO 7 -->
+                <article
+                    class="product-card"
+                    data-name="Mantenimiento Preventivo PC/LAPTOP WINDOWS"
+                    data-category="hardware"
+                    data-price="180"
+                    data-discount="15"
+                >
+                    <div class="badge-discount">-15%</div>
+                    <div class="badge-category">Hardware</div>
+                    <img
+                        class="product-image"
+                        src="img/producto7.jpg"
+                        alt="Mantenimiento Preventivo PC/LAPTOP WINDOWS"
+                    />
+                    <h2 class="product-name">Mantenimiento Preventivo PC/LAPTOP WINDOWS</h2>
+                    <p class="product-description">
+                        Se realiza Mantenimiento preventivo y una optimizacion a cada dispositivo para otorgarle mayor eficiencia.
+                    </p>
+                    <div class="product-prices">
+                        <span class="price-current"></span>
+                        <span class="price-old"></span>
+                    </div>
+                    <div class="product-footer">
+                        <span class="stock-label">Stock limitado</span>
+                        <button class="btn-primary">
+                            Solicitar servicio
+                        </button>
+                    </div>
+                </article>
+
+            </main>
+
+            <div id="empty-message" class="empty-message" style="display:none;">
+                No se encontraron productos con esos filtros. Prueba otro término o
+                categoría.
+            </div>
+
+            <footer>
+                Catálogo Black Friday • Personaliza este texto con el nombre de tu marca.
+            </footer>
+        </div>
+
+      <script>
+    // ==== CUENTA REGRESIVA (CAMBIA LA FECHA LÍMITE) ====
+    (function () {
+        // ⚠️ PON AQUÍ LA FECHA FIN DE TU BLACK FRIDAY
+        const deadline = new Date("2025-11-30T23:59:59");
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = deadline - now;
+
+            const daysEl = document.getElementById("days");
+            const hoursEl = document.getElementById("hours");
+            const minutesEl = document.getElementById("minutes");
+            const secondsEl = document.getElementById("seconds");
+
+            if (diff <= 0) {
+                daysEl.textContent = "00";
+                hoursEl.textContent = "00";
+                minutesEl.textContent = "00";
+                secondsEl.textContent = "00";
+                return;
+            }
+
+            const seconds = Math.floor(diff / 1000);
+            const days = Math.floor(seconds / (3600 * 24));
+            const hours = Math.floor((seconds % (3600 * 24)) / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+
+            daysEl.textContent = String(days).padStart(2, "0");
+            hoursEl.textContent = String(hours).padStart(2, "0");
+            minutesEl.textContent = String(minutes).padStart(2, "0");
+            secondsEl.textContent = String(secs).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    })();
+
+    // ==== INICIALIZAR PRECIOS CON DESCUENTO ====
+    function initPrices() {
+        const cards = document.querySelectorAll(".product-card");
+        cards.forEach((card) => {
+            const rawPrice = Number(card.dataset.price || 0);
+            const discount = Number(card.dataset.discount || 0);
+
+            const currentEl = card.querySelector(".price-current");
+            const oldEl = card.querySelector(".price-old");
+            const badgeEl = card.querySelector(".badge-discount");
+
+            if (rawPrice <= 0) return;
+
+            const finalPrice = rawPrice * (1 - discount / 100);
+
+            const formatter = new Intl.NumberFormat("es-BO", {
+                style: "currency",
+                currency: "BOB",
+                maximumFractionDigits: 2,
+            });
+
+            if (currentEl) currentEl.textContent = formatter.format(finalPrice);
+            if (oldEl) oldEl.textContent = discount > 0 ? formatter.format(rawPrice) : "";
+
+            if (badgeEl && discount <= 0) {
+                badgeEl.style.display = "none";
+            }
+        });
+    }
+
+    // ==== FILTRO, BÚSQUEDA Y ORDEN ====
+    function applyFilters() {
+        const searchValue = document
+            .getElementById("search")
+            .value.trim()
+            .toLowerCase();
+        const categoryValue = document.getElementById("filter-category").value;
+        const sortValue = document.getElementById("sort").value;
+
+        const grid = document.getElementById("products-grid");
+        const cards = Array.from(
+            grid.querySelectorAll(".product-card")
+        );
+
+        // Filtro básico
+        let visibleCards = cards.filter((card) => {
+            const name = (card.dataset.name || "").toLowerCase();
+            const category = (card.dataset.category || "").toLowerCase();
+
+            const matchesSearch =
+                !searchValue || name.includes(searchValue);
+            const matchesCategory =
+                categoryValue === "todos" || category === categoryValue;
+
+            return matchesSearch && matchesCategory;
+        });
+
+        // Orden
+        if (sortValue !== "default") {
+            visibleCards.sort((a, b) => {
+                const priceA = Number(a.dataset.price || 0);
+                const priceB = Number(b.dataset.price || 0);
+                const discountA = Number(a.dataset.discount || 0);
+                const discountB = Number(b.dataset.discount || 0);
+
+                switch (sortValue) {
+                    case "price-asc":
+                        return priceA - priceB;
+                    case "price-desc":
+                        return priceB - priceA;
+                    case "discount-desc":
+                        return discountB - discountA;
+                    default:
+                        return 0;
+                }
+            });
+        }
+
+        // Renderizar orden y visibilidad
+        cards.forEach((card) => (card.style.display = "none"));
+        visibleCards.forEach((card) => {
+            card.style.display = "";
+            grid.appendChild(card); // reordenar DOM
+        });
+
+        // Mensaje si no hay productos visibles
+        const emptyMessage = document.getElementById("empty-message");
+        emptyMessage.style.display =
+            visibleCards.length === 0 ? "block" : "none";
+    }
+
+    function resetFilters() {
+        document.getElementById("search").value = "";
+        document.getElementById("filter-category").value = "todos";
+        document.getElementById("sort").value = "default";
+        applyFilters();
+    }
+
+    // ==== NÚMEROS DE WHATSAPP SEGÚN TIPO DE PRODUCTO ====
+    const WHATSAPP_CONTADURIA = "59176327651"; // Contaduría (sin +)
+    const WHATSAPP_TECH = "59162193448";       // Web / CRM / Mantenimiento (sin +)
+
+    document.addEventListener("DOMContentLoaded", () => {
+        initPrices();
+        applyFilters();
+
+        document
+            .getElementById("search")
+            .addEventListener("input", applyFilters);
+        document
+            .getElementById("filter-category")
+            .addEventListener("change", applyFilters);
+        document
+            .getElementById("sort")
+            .addEventListener("change", applyFilters);
+        document
+            .getElementById("btn-reset")
+            .addEventListener("click", resetFilters);
+
+        // ==== BOTONES -> WHATSAPP SEGÚN EMPRESA ====
+        const cards = Array.from(document.querySelectorAll(".product-card"));
+
+        cards.forEach((card, index) => {
+            const btn = card.querySelector(".btn-primary");
+            const nameEl = card.querySelector(".product-name");
+            if (!btn || !nameEl) return;
+
+            const productName = nameEl.textContent.trim();
+            const nameLower = productName.toLowerCase();
+
+            // Por defecto, todo va a contaduría
+            let phone = WHATSAPP_CONTADURIA;
+
+            // Regla por tipo de servicio (web, crm, mantenimiento)
+            if (
+                nameLower.includes("pagina web") ||
+                nameLower.includes("crm") ||
+                nameLower.includes("envios masivos") ||
+                nameLower.includes("mantenimiento")
+            ) {
+                phone = WHATSAPP_TECH;
+            }
+
+            // Además, respetamos el orden que me diste:
+            // primeros productos (contaduría) -> contaduría
+            // últimos (web/crm/mant.) -> tech
+            // (en tu código actual: los 4 primeros son contaduría, del 5 en adelante tech)
+            if (index >= 4) {
+                phone = WHATSAPP_TECH;
+            }
+
+            btn.addEventListener("click", () => {
+                const message = encodeURIComponent(
+                    `Hola, me interesa el producto/servicio: "${productName}" que vi en tu catálogo Black Friday. ¿Me puedes dar más información?`
+                );
+                const url = `https://wa.me/${phone}?text=${message}`;
+                window.open(url, "_blank");
+            });
+        });
+    });
+</script>
